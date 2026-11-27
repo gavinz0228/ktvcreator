@@ -40,6 +40,7 @@ async def get_video_name(url):
 async def download_yt_video(url, folder_dir):
     media_name = await get_video_name(url)
     file_name = media_name
+    file_name = file_name.replace("(","").replace(")", "").replace("[", "").replace("]", "").replace("-", "").replace("⧸", "").replace("？", "").replace("?", "") 
     logging.info(file_name)
     output_path = path.join(folder_dir,file_name)
     await run_shell(f'{ydl_executable} -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best" {url} -o "{output_path}"')

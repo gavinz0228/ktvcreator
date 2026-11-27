@@ -41,8 +41,9 @@ def create_video_info_db():
                 logging.info(f"adding {video_id} - {video_title} to the database")
             except Exception as ex:
                 logging.error(f"unable to save video info {video_id}:" + str(ex))
+                
 def video_info_db_exists():
-    return path.isdir(video_info_db_path)
+    return path.isfile(video_info_db_path)
 
 def get_db():
     return SqliteDict(video_info_db_path, autocommit=True)
