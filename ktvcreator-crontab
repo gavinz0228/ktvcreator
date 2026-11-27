@@ -1,0 +1,6 @@
+# Daily yt-dlp upgrade for the ktvcreator image.
+# Installed as /etc/cron.d/ktvcreator. Times are container-local (UTC).
+SHELL=/bin/sh
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+0 3 * * * root /usr/local/bin/update-ytdlp.sh

@@ -1,0 +1,6 @@
+.git
+.venv
+favicon_io.zip
+__pycache__
+*.pyc
+*.log

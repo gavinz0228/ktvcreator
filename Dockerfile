@@ -34,6 +34,16 @@ ENV WORKER_TIMEOUT=240
 
 RUN python3.10 -m pip install --upgrade yt-dlp
 
+# Daily yt-dlp upgrade, baked into the image so it survives container recreation.
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends cron \
+ && rm -rf /var/lib/apt/lists/*
+COPY update-ytdlp.sh /usr/local/bin/update-ytdlp.sh
+COPY ktvcreator-crontab /etc/cron.d/ktvcreator
+RUN chmod 0755 /usr/local/bin/update-ytdlp.sh \
+ && chown root:root /etc/cron.d/ktvcreator \
+ && chmod 0644 /etc/cron.d/ktvcreator
+
 #CMD [ "python3", "./server.py" ]
-CMD ["sh", "-c", "python3.10 -m gunicorn -w ${NUMBER_OF_WORKERS} -t ${WORKER_TIMEOUT} -b 0.0.0.0:80 --worker-class aiohttp.worker.GunicornWebWorker server:app "]
+CMD ["sh", "-c", "service cron start && exec python3.10 -m gunicorn -w ${NUMBER_OF_WORKERS} -t ${WORKER_TIMEOUT} -b 0.0.0.0:80 --worker-class aiohttp.worker.GunicornWebWorker server:app "]
 EXPOSE 80
